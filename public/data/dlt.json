@@ -1,8 +1,25 @@
 {
   "type": "dlt",
   "source": "中国体彩网；备用数据源：yangxb919/lottery-data",
-  "updatedAt": "2026-11-29T15:48:33.969Z",
+  "updatedAt": "2026-12-02T03:23:01.438Z",
   "draws": [
+    {
+      "issue": "26137",
+      "date": "2026-11-30",
+      "numbers": {
+        "primary": [
+          1,
+          6,
+          10,
+          17,
+          26
+        ],
+        "secondary": [
+          2,
+          5
+        ]
+      }
+    },
     {
       "issue": "26136",
       "date": "2026-11-28",
@@ -2022,23 +2039,6 @@
         ],
         "secondary": [
           1,
-          12
-        ]
-      }
-    },
-    {
-      "issue": "26017",
-      "date": "2026-02-09",
-      "numbers": {
-        "primary": [
-          4,
-          5,
-          10,
-          23,
-          31
-        ],
-        "secondary": [
-          7,
           12
         ]
       }
