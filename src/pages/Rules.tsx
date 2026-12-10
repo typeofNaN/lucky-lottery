@@ -1,5 +1,6 @@
 import { Award, CircleHelp, ExternalLink } from 'lucide-react'
 import { LotterySwitcher } from '../components/LotterySwitcher'
+import { PageHeader } from '../components/PageHeader'
 import { LOTTERY_CONFIGS } from '../config/lottery'
 import type { LotteryType } from '../types/lottery'
 
@@ -63,107 +64,134 @@ export function Rules({ type, setType }: Props) {
   const config = LOTTERY_CONFIGS[type]
   const isDlt = type === 'dlt'
 
+  const notes = isDlt
+    ? [
+        '每注号码只兑付所中的最高奖级，不兼中兼得；另行设立的特别奖除外。',
+        '一、二等奖为浮动奖，实际奖金随当期销量、奖池和中奖注数变化。',
+        '固定奖斜线后的金额适用于开奖前奖池达到 8 亿元（含）时。',
+        '追加投注每注 1 元，仅参与一、二等奖分配，追加奖金为基本投注对应奖金的 80%。',
+      ]
+    : [
+        '每注号码只兑付所中的最高奖级，不兼中兼得；另行设立的特别奖除外。',
+        '一、二等奖为浮动奖，实际奖金随当期销量、奖池和中奖注数变化。',
+        '六等奖只需蓝球命中；红球命中 0、1 或 2 个均属于同一中奖条件。',
+        '中奖者应自开奖之日起 60 个自然日内，持中奖彩票到指定地点兑奖。',
+      ]
+
   return (
-    <div className="rules-page">
-      <header className="rules-heading">
-        <div>
-          <span className="section-kicker">PRIZE GUIDE · 中奖规则</span>
-          <h1>
-            看懂每一种
-            <br />
-            <em>中奖组合</em>
-          </h1>
-          <p>按单式投注号码与当期开奖号码的相符情况，确定最高中奖奖级。</p>
-        </div>
-        <div className="rules-switcher">
-          <span>选择彩种</span>
-          <LotterySwitcher value={type} onChange={setType} />
-        </div>
-      </header>
-
-      <section className="rules-summary" aria-label={`${config.name}投注说明`}>
-        <div className="summary-mark">
-          <Award aria-hidden="true" />
-        </div>
-        <div>
-          <span>{config.shortName} · BASIC BET</span>
-          <h2>{config.name}</h2>
-        </div>
-        <p>
-          从 {config.primary.min}—{config.primary.max} 中选择{' '}
-          <strong>{config.primary.count}</strong> 个{config.primaryLabel}， 从{' '}
-          {config.secondary.min}—{config.secondary.max} 中选择{' '}
-          <strong>{config.secondary.count}</strong> 个{config.secondaryLabel}。
-        </p>
-        <div className="summary-price">
-          <strong>¥ 2</strong>
-          <span>每注</span>
-        </div>
-      </section>
-
-      <section className="prize-table" aria-label={`${config.name}奖级表`}>
-        <div className="prize-table-head">
-          <span>奖级</span>
-          <span>命中条件</span>
-          <span>单注奖金</span>
-        </div>
-        {RULES[type].map((rule, index) => (
-          <article className="prize-row" key={rule.level}>
-            <div className="prize-level">
-              <small>{String(index + 1).padStart(2, '0')}</small>
-              <strong>{rule.level}</strong>
-            </div>
-            <div className="match-list">
-              {rule.matches.map((match) => (
-                <span key={match}>{match}</span>
-              ))}
-            </div>
-            <div className="prize-value">
-              <strong>{rule.prize}</strong>
-              {rule.note ? <small>{rule.note}</small> : null}
-            </div>
-          </article>
-        ))}
-      </section>
-
-      <section className="rules-notes">
-        <div className="notes-title">
-          <CircleHelp aria-hidden="true" />
+    <div className="animate-fade-in">
+      <PageHeader
+        kicker="Prize Guide · 中奖规则"
+        title={<>看懂每一种<span className="text-gold-gradient">中奖组合</span></>}
+        description="按单式投注号码与当期开奖号码的相符情况，确定最高中奖奖级。以下为常见奖级说明，最终以官方公告为准。"
+        action={
           <div>
-            <span>PLEASE NOTE</span>
-            <h2>规则说明</h2>
+            <p className="field-label mb-3">选择彩种</p>
+            <LotterySwitcher value={type} onChange={setType} />
+          </div>
+        }
+      />
+
+      {/* 基本投注说明 */}
+      <section className="surface-strong relative overflow-hidden p-6 sm:p-8">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-gold-400/10 blur-3xl" />
+        <div className="relative grid gap-6 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:gap-8">
+          <div className="flex items-center gap-4">
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-[var(--line-strong)] bg-gold-400/10 text-gold-300">
+              <Award size={24} strokeWidth={1.5} />
+            </span>
+            <div>
+              <span className="kicker">{config.shortName} · Basic Bet</span>
+              <h2 className="display-title mt-1 text-2xl text-parchment">{config.name}</h2>
+            </div>
+          </div>
+          <p className="text-sm leading-7 text-muted md:border-l md:border-[var(--line)] md:pl-8">
+            从 {config.primary.min}—{config.primary.max} 中选择{' '}
+            <strong className="numeric text-gold-300">{config.primary.count}</strong> 个
+            {config.primaryLabel}，从 {config.secondary.min}—{config.secondary.max} 中选择{' '}
+            <strong className="numeric text-gold-300">{config.secondary.count}</strong> 个
+            {config.secondaryLabel}，组成一注单式号码。
+          </p>
+          <div className="flex items-baseline gap-2 md:border-l md:border-[var(--line)] md:pl-8">
+            <strong className="numeric text-3xl text-gold-300">¥ 2</strong>
+            <span className="text-xs text-faint">每注</span>
           </div>
         </div>
-        <div className="notes-grid">
-          <p>
-            <strong>01</strong> 每注号码只兑付所中的最高奖级，不兼中兼得；另行设立的特别奖除外。
-          </p>
-          <p>
-            <strong>02</strong> 一、二等奖为浮动奖，实际奖金随当期销量、奖池和中奖注数变化。
-          </p>
-          {isDlt ? (
-            <>
-              <p>
-                <strong>03</strong> 固定奖斜线后的金额适用于开奖前奖池达到 8 亿元（含）时。
-              </p>
-              <p>
-                <strong>04</strong> 追加投注每注 1
-                元，仅参与一、二等奖分配，追加奖金为基本投注对应奖金的 80%。
-              </p>
-            </>
-          ) : (
-            <>
-              <p>
-                <strong>03</strong> 六等奖只需蓝球命中；红球命中 0、1 或 2 个均属于同一中奖条件。
-              </p>
-              <p>
-                <strong>04</strong> 中奖者应自开奖之日起 60 个自然日内，持中奖彩票到指定地点兑奖。
-              </p>
-            </>
-          )}
+      </section>
+
+      {/* 奖级表 */}
+      <section className="mt-9">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="display-title text-2xl text-parchment">奖级与奖金</h2>
+          <span className="badge">{config.name} · 共 {RULES[type].length} 个奖级</span>
         </div>
-        <a href={OFFICIAL_RULES[type]} target="_blank" rel="noreferrer">
-          查看官方游戏规则 <ExternalLink />
+        <div className="surface overflow-hidden">
+          <div className="hidden grid-cols-[180px_minmax(0,1fr)_220px] gap-6 border-b border-[var(--line-strong)] px-7 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-faint md:grid">
+            <span>奖级 Level</span>
+            <span>命中条件 Match</span>
+            <span className="text-right">单注奖金 Prize</span>
+          </div>
+          {RULES[type].map((rule, index) => (
+            <article
+              key={rule.level}
+              className="grid gap-4 border-b border-[var(--line)] px-6 py-5 transition-colors last:border-0 hover:bg-white/[0.025] md:grid-cols-[180px_minmax(0,1fr)_220px] md:items-center md:gap-6 md:px-7"
+            >
+              <div className="flex items-baseline gap-3">
+                <span className="numeric text-xs text-gold-500">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <strong className="display-title text-lg text-parchment">{rule.level}</strong>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {rule.matches.map((match) => (
+                  <span
+                    key={match}
+                    className="rounded-lg border border-[var(--line)] bg-black/20 px-3 py-1.5 text-[13px] font-semibold text-muted"
+                  >
+                    {match}
+                  </span>
+                ))}
+              </div>
+              <div className="md:text-right">
+                <strong className="numeric text-lg text-gold-300">{rule.prize}</strong>
+                {rule.note ? <p className="mt-1 text-[11px] text-faint">{rule.note}</p> : null}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 规则说明 */}
+      <section className="surface mt-9 p-6 sm:p-8">
+        <div className="flex items-center gap-4">
+          <span className="grid h-11 w-11 place-items-center rounded-xl border border-[var(--line)] bg-white/[0.03] text-gold-300">
+            <CircleHelp size={20} strokeWidth={1.6} />
+          </span>
+          <div>
+            <span className="kicker">Please Note</span>
+            <h2 className="display-title mt-1 text-2xl text-parchment">规则说明</h2>
+          </div>
+        </div>
+        <div className="mt-7 grid gap-4 sm:grid-cols-2">
+          {notes.map((text, index) => (
+            <div
+              key={text}
+              className="flex gap-4 rounded-xl border border-[var(--line)] bg-black/20 p-4"
+            >
+              <span className="numeric shrink-0 text-sm font-bold text-gold-500">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <p className="text-[13px] leading-6 text-muted">{text}</p>
+            </div>
+          ))}
+        </div>
+        <a
+          href={OFFICIAL_RULES[type]}
+          target="_blank"
+          rel="noreferrer"
+          className="btn-ghost mt-7 px-5 py-2.5 text-[13px]"
+        >
+          查看官方游戏规则 <ExternalLink size={14} />
         </a>
       </section>
     </div>

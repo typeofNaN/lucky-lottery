@@ -4,19 +4,38 @@ import { LotteryBall } from './LotteryBall'
 interface Props {
   numbers: LotteryNumbersType
   rolling?: boolean
-  size?: 'default' | 'hero'
+  size?: 'sm' | 'md' | 'lg' | 'hero'
 }
 
-export function LotteryNumbers({ numbers, rolling, size = 'default' }: Props) {
+export function LotteryNumbers({ numbers, rolling = false, size = 'md' }: Props) {
+  const primary = numbers.primary.map((value, index) => (
+    <LotteryBall
+      key={`p-${value}`}
+      value={value}
+      tone="red"
+      rolling={rolling}
+      size={size}
+      delay={index * 45}
+    />
+  ))
+  const secondary = numbers.secondary.map((value, index) => (
+    <LotteryBall
+      key={`s-${value}`}
+      value={value}
+      tone="blue"
+      rolling={rolling}
+      size={size}
+      delay={(numbers.primary.length + index) * 45}
+    />
+  ))
+
   return (
-    <div className={`lottery-numbers ${size}`}>
-      {numbers.primary.map((value) => (
-        <LotteryBall key={`p-${value}`} value={value} tone="red" rolling={rolling} size={size} />
-      ))}
-      <span className="number-plus">+</span>
-      {numbers.secondary.map((value) => (
-        <LotteryBall key={`s-${value}`} value={value} tone="blue" rolling={rolling} size={size} />
-      ))}
+    <div className={`numbers-row ${size === 'hero' ? 'numbers-row--hero' : ''}`}>
+      {primary}
+      <span className="ball-plus" aria-hidden="true">
+        +
+      </span>
+      {secondary}
     </div>
   )
 }

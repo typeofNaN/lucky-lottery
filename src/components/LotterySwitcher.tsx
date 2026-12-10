@@ -4,16 +4,19 @@ import type { LotteryType } from '../types/lottery'
 interface Props {
   value: LotteryType
   onChange: (value: LotteryType) => void
+  className?: string
 }
 
-export function LotterySwitcher({ value, onChange }: Props) {
+export function LotterySwitcher({ value, onChange, className = '' }: Props) {
   return (
-    <div className="lottery-switcher">
+    <div className={`segmented ${className}`} role="group" aria-label="选择彩种">
       {LOTTERY_TYPES.map((type) => (
         <button
           key={type}
+          type="button"
           onClick={() => onChange(type)}
-          className={value === type ? 'active' : ''}
+          aria-pressed={value === type}
+          className={`px-5 py-2.5 ${value === type ? 'active' : ''}`}
         >
           {LOTTERY_CONFIGS[type].name}
         </button>
